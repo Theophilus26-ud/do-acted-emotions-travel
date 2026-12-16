@@ -10,9 +10,9 @@ This application takes a raw speech recording and returns two audio-only predict
 ---
 
 ## Model, Data & Licence
-- **Model (F3):** `facebook/wav2vec2-base` (pretrained on 960 hours of LibriSpeech; Apache-2.0 / MIT-licensed open weights via Hugging Face Transformers) with its convolutional feature encoder frozen, all 12 transformer blocks fine-tuned, learned 13-layer softmax pooling, and two linear output heads (`hard` intended emotion and `voice` listener-vote distribution).
+- **Model (F3):** `facebook/wav2vec2-base` (pretrained on 960 hours of LibriSpeech via Hugging Face Transformers) with its convolutional feature encoder frozen, all 12 transformer blocks fine-tuned, learned 13-layer softmax pooling, and two linear output heads (`hard` intended emotion and `voice` listener-vote distribution).
 - **Dataset:** [CREMA-D (Crowd-Sourced Emotional Multimodal Actors Dataset)](https://github.com/CheyneyComputerScience/CREMA-D) — 7,442 audio clips across 91 actors and 6 emotions (`anger`, `disgust`, `fear`, `happy`, `neutral`, `sad`), released under the **Open Database License (ODbL)**. Raw audio is not committed to this repository; download CREMA-D from the official repository above to re-run training notebooks.
-- **Data Split:** Strict actor-disjoint split (`data/actor_split.csv`) with **64 training actors** (5,234 clips), **13 validation actors** (1,060 clips), and **14 held-out test actors** (1,148 clips). Zero speaker overlap across splits.
+- **Data Split:** Strict actor-disjoint split (`data/actor_split.csv`) with **64 training actors** (5,234 clips), **13 validation actors** (1,060 clips), and **14 held-out test actors** (1,148 clips), ensuring zero speaker overlap across splits.
 
 ---
 
@@ -51,7 +51,7 @@ All model selection was completed on the validation split before evaluating once
 │   ├── tables/                    # Validation, unseen test, stress & CPU benchmark CSVs
 │   └── figures/                   # Evaluation and robustness figures
 └── app/
-    ├── app.py                     # Flask routes only (no model code)
+    ├── app.py                     # Flask routes only (no neural-network code)
     ├── inference.py               # Standalone preprocessing + F3 offline CPU predictor
     ├── requirements.txt           # Python dependencies
     ├── templates/index.html       # Zero-CDN offline web UI with 6 blind test clips
@@ -59,3 +59,56 @@ All model selection was completed on the validation split before evaluating once
     └── artifacts/
         ├── wav2vec2_config.json   # Local wav2vec 2.0 architecture config (2 KB)
         └── model_meta.json        # Class order, sample rate, layer weights, verified metrics
+```
+
+---
+
+## How to Run Locally on CPU (Python 3.10+)
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/Theophilus26-ud/do-acted-emotions-travel.git](https://github.com/Theophilus26-ud/do-acted-emotions-travel.git)
+cd do-acted-emotions-travel/app
+```
+
+### 2. Download the Exported PyTorch Model Weights (`f3_weights_fp16.pt`, 188.8 MB)
+Because the exported PyTorch `state_dict` weights file (`f3_weights_fp16.pt`, equivalent to `.pth`) exceeds GitHub's 100 MB file limit, it is hosted externally on Google Drive:
+- **Download link:** [PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE]
+- Save the downloaded file directly inside `app/artifacts/` (do not rename it):
+  ```text
+  app/artifacts/f3_weights_fp16.pt
+  ```
+
+### 3. Install Dependencies & Start the Offline App
+```bash
+python -m venv venv
+
+# Windows (PowerShell / Command Prompt):
+venv\Scripts\activate
+# macOS / Linux:
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+# Run standard offline FP32 CPU mode:
+python app.py
+
+# Or run optional Dynamic INT8 quantized CPU mode:
+python app.py --int8
+```
+Open **http://127.0.0.1:5000** in your browser to upload a `.wav`, `.flac`, or `.ogg` recording or run blind inference on the 6 bundled unseen CREMA-D clips.
+
+---
+
+## Known Limitations & Responsible Use
+- **Noise sensitivity:** Model accuracy drops substantially in noisy environments (`20 dB` and `10 dB SNR`), as fine-tuning used clean studio clips without noise augmentation.
+- **Acoustic overlap & speaker variation:** Low-arousal negative emotions (`fear`, `sad`, `disgust`) account for 39.6% of intended-head test errors, and per-speaker UAR varies across individual voices (`55.8%–86.7%`).
+- **Domain scope:** Trained on acted North American English studio speech (CREMA-D); generalisation to spontaneous conversation, non-native accents, or diverse cultural prosody is not established.
+- **Educational prototype only:** This system is strictly a local, offline educational prototype. It is **not** a clinical, psychological, biometric, or hiring assessment tool and must not be used to make decisions about people.
+
+---
+
+## Credits & Acknowledgements
+- **Dataset:** Cao et al. (2014), *CREMA-D: Crowd-Sourced Emotional Multimodal Actors Dataset* (ODbL).
+- **Pretrained Backbone & Frameworks:** `facebook/wav2vec2-base` (Baevski et al., 2020), PyTorch, Hugging Face `transformers`, Flask, SciPy, and `soundfile`.
+- **AI Assistance:** Google Gemini was used as an assistant during Milestone 3 for pipeline structuring, debugging, and scaffolding Flask/HTML boilerplate; all code was executed, verified against saved logs, and adapted independently.
