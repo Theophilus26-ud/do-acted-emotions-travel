@@ -1,0 +1,4 @@
+variant,disk_mb,median_ms,p95_ms,rtf,voice_gap_tvd,top_pick_match_%,intended_uar_%
+FP32 CPU (baseline),377.6,722.9,2431.0,0.396,0.2411,75.0,70.0
+FP16-stored -> FP32 CPU,188.8,575.9,890.0,0.242,0.2411,75.0,70.0
+Dynamic INT8 CPU,121.7,422.0,700.9,0.181,0.2453,75.83,70.83

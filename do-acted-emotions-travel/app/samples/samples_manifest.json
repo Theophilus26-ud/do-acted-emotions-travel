@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sample_anger",
+    "filename": "1018_WSI_ANG_XX.wav",
+    "title": "Unseen Actor 1018 \u2014 Intended: Anger",
+    "story": "Clear delivery \u2014 intended emotion travels cleanly to listeners",
+    "duration_s": 2.2,
+    "ground_truth": {
+      "actor_id": 1018,
+      "intended_emotion": "anger",
+      "voice_n_votes": 10,
+      "listener_top": "anger",
+      "listener_votes": {
+        "anger": 0.9,
+        "disgust": 0.1,
+        "fear": 0.0,
+        "happy": 0.0,
+        "neutral": 0.0,
+        "sad": 0.0
+      }
+    }
+  },
+  {
+    "id": "sample_disgust",
+    "filename": "1087_ITH_DIS_XX.wav",
+    "title": "Unseen Actor 1087 \u2014 Intended: Disgust",
+    "story": "Masked delivery \u2014 actor intent diverges from voice-only listener perception",
+    "duration_s": 2.34,
+    "ground_truth": {
+      "actor_id": 1087,
+      "intended_emotion": "disgust",
+      "voice_n_votes": 9,
+      "listener_top": "neutral",
+      "listener_votes": {
+        "anger": 0.0,
+        "disgust": 0.1111,
+        "fear": 0.2222,
+        "happy": 0.0,
+        "neutral": 0.4444,
+        "sad": 0.2222
+      }
+    }
+  },
+  {
+    "id": "sample_fear",
+    "filename": "1022_ITH_FEA_XX.wav",
+    "title": "Unseen Actor 1022 \u2014 Intended: Fear",
+    "story": "Masked delivery \u2014 actor intent diverges from voice-only listener perception",
+    "duration_s": 2.28,
+    "ground_truth": {
+      "actor_id": 1022,
+      "intended_emotion": "fear",
+      "voice_n_votes": 11,
+      "listener_top": "neutral",
+      "listener_votes": {
+        "anger": 0.0,
+        "disgust": 0.0,
+        "fear": 0.1818,
+        "happy": 0.0,
+        "neutral": 0.7273,
+        "sad": 0.0909
+      }
+    }
+  },
+  {
+    "id": "sample_happy",
+    "filename": "1025_DFA_HAP_XX.wav",
+    "title": "Unseen Actor 1025 \u2014 Intended: Happy",
+    "story": "Clear delivery \u2014 intended emotion travels cleanly to listeners",
+    "duration_s": 1.77,
+    "ground_truth": {
+      "actor_id": 1025,
+      "intended_emotion": "happy",
+      "voice_n_votes": 10,
+      "listener_top": "happy",
+      "listener_votes": {
+        "anger": 0.0,
+        "disgust": 0.0,
+        "fear": 0.0,
+        "happy": 0.6,
+        "neutral": 0.4,
+        "sad": 0.0
+      }
+    }
+  },
+  {
+    "id": "sample_neutral",
+    "filename": "1075_WSI_NEU_XX.wav",
+    "title": "Unseen Actor 1075 \u2014 Intended: Neutral",
+    "story": "Clear delivery \u2014 intended emotion travels cleanly to listeners",
+    "duration_s": 2.44,
+    "ground_truth": {
+      "actor_id": 1075,
+      "intended_emotion": "neutral",
+      "voice_n_votes": 10,
+      "listener_top": "neutral",
+      "listener_votes": {
+        "anger": 0.1,
+        "disgust": 0.1,
+        "fear": 0.0,
+        "happy": 0.1,
+        "neutral": 0.7,
+        "sad": 0.0
+      }
+    }
+  },
+  {
+    "id": "sample_sad",
+    "filename": "1039_IEO_SAD_HI.wav",
+    "title": "Unseen Actor 1039 \u2014 Intended: Sad",
+    "story": "Masked delivery \u2014 actor intent diverges from voice-only listener perception",
+    "duration_s": 2.14,
+    "ground_truth": {
+      "actor_id": 1039,
+      "intended_emotion": "sad",
+      "voice_n_votes": 10,
+      "listener_top": "neutral",
+      "listener_votes": {
+        "anger": 0.0,
+        "disgust": 0.0,
+        "fear": 0.1,
+        "happy": 0.0,
+        "neutral": 0.7,
+        "sad": 0.2
+      }
+    }
+  }
+]

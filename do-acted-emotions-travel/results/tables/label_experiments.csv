@@ -1,0 +1,5 @@
+trained on,avg recall vs intended (%),top pick = listeners' top pick (%),gap to voice-only votes,gap to saw-and-heard votes,average confidence (%),called neutral (%)
+A intended emotion (this is E2),72.76757955603081,45.56603773584906,0.49096754,0.4100814,71.9398422241211,18.836477987421386
+B voice-only listener votes,41.47171231113487,73.61635220125787,0.2866461,0.42604303,53.97736740112305,63.64779874213837
+C saw-and-heard votes,61.16081506564486,58.77358490566038,0.3715965,0.3680285,54.61868667602539,34.33962264150943
+reference: same average split for every clip,,,0.45285383,0.5938596,,

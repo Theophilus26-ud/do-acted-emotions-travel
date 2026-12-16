@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Acted Emotions Travel? — Speech Emotion Analyzer</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --border: #dde3ee;
+      --text: #162033;
+      --muted: #5b677d;
+      --primary: #1f4e79;
+      --primary-soft: #e8f0fa;
+      --accent: #d96b27;
+      --accent-soft: #fdf0e6;
+      --good: #1f7a4c;
+      --good-bg: #e7f6ee;
+      --warn: #9a5b00;
+      --warn-bg: #fef4e2;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 18px 48px; }
+    header {
+      background: linear-gradient(135deg, #163656, #245a8d);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(22, 54, 86, 0.14);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.01em; }
+    header p { margin: 0; color: #dbe7f5; font-size: 0.93rem; max-width: 860px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .grid-top { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; margin-bottom: 20px; }
+    @media (max-width: 820px) { .grid-top, .grid-results { grid-template-columns: 1fr !important; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: var(--primary); }
+    .card-sub { margin: 0 0 12px; font-size: 0.82rem; color: var(--muted); }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .eyebrow-primary { background: var(--primary-soft); color: var(--primary); }
+    .eyebrow-accent { background: var(--accent-soft); color: var(--accent); }
+    .eyebrow-neutral { background: #edf1f7; color: #475569; }
+    .dropzone {
+      border: 2px dashed #b9c7dc;
+      border-radius: 10px;
+      padding: 20px 14px;
+      text-align: center;
+      background: #f9fbfe;
+      margin-bottom: 12px;
+    }
+    .dropzone input[type=file] { margin: 10px auto 4px; display: block; max-width: 100%; font-size: 0.88rem; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn:hover { background: #173c5e; }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .sample-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    @media (max-width: 560px) { .sample-list { grid-template-columns: 1fr; } }
+    .sample-btn {
+      text-align: left;
+      background: #f9fbfe;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sample-btn:hover, .sample-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+    .sample-title { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+    .sample-sub { font-size: 0.77rem; color: var(--muted); margin-top: 3px; }
+    .pill {
+      display: inline-block; font-size: 0.7rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .pill-high { background: var(--good-bg); color: var(--good); }
+    .pill-moderate { background: var(--primary-soft); color: var(--primary); }
+    .pill-low { background: var(--warn-bg); color: var(--warn); }
+    .pill-muted { background: #edf1f7; color: #475569; margin-top: 6px; font-size: 0.67rem; }
+    .status {
+      display: none; padding: 11px 14px; border-radius: 9px; margin-bottom: 16px;
+      font-size: 0.9rem; font-weight: 500;
+    }
+    .status.info { display: block; background: var(--primary-soft); color: var(--primary); border: 1px solid #c5daf4; }
+    .status.error { display: block; background: #fdecec; color: #9c1c1c; border: 1px solid #f5c2c2; }
+    #results { display: none; }
+    .verdict-box {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .verdict-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+    .verdict-title { font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 9px; font-size: 0.82rem; color: var(--muted); }
+    .grid-results { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .head-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .emo-big { font-size: 1.35rem; font-weight: 800; text-transform: capitalize; }
+    .conf-big { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+    .bar-row { display: grid; grid-template-columns: 74px 1fr 48px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.86rem; }
+    .bar-label { text-transform: capitalize; font-weight: 600; color: #334155; }
+    .bar-track { height: 11px; background: #edf1f7; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .fill-hard { background: var(--primary); }
+    .fill-voice { background: var(--accent); }
+    .bar-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: #334155; }
+    .gt-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--good);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      font-size: 0.86rem;
+    }
+    .gt-box h3 { margin: 0 0 6px; font-size: 0.96rem; color: #1e293b; }
+    .gt-votes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+    .gt-chip { background: #fff; border: 1px solid var(--border); border-radius: 7px; padding: 4px 9px; font-size: 0.8rem; text-transform: capitalize; }
+    audio { width: 100%; margin-top: 10px; height: 36px; }
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Do Acted Emotions Travel? — Speech Emotion Analyzer</h1>
+      <p>From raw audio alone, the model predicts <strong>the speaker's likely emotion</strong> paired with a <strong>human-perception reality check</strong> estimating how a blind panel of voice-only listeners would actually hear it.</p>
+      <div class="badges">
+        <span class="badge">Runtime: {{ runtime_mode }}</span>
+        <span class="badge">100% Offline Local Weights (189 MB)</span>
+        <span class="badge">Unseen Test Recall: {{ '%.1f' % meta.unseen_test_metrics['intended_uar_%'] }}%</span>
+        <span class="badge">Listener Vote Match: {{ '%.1f' % meta.unseen_test_metrics['top_pick_match_%'] }}%</span>
+        <span class="badge">Voice-Vote TVD Gap: {{ '%.3f' % meta.unseen_test_metrics['voice_gap_tvd'] }}</span>
+      </div>
+    </header>
+
+    <div class="grid-top">
+      <div class="card">
+        <h2>1. Upload Any Speech Clip</h2>
+        <p class="card-sub">Works on any voice recording — automatically converted to 16 kHz mono.</p>
+        <div class="dropzone">
+          <div style="font-size:0.86rem; color:var(--muted);">
+            Choose a <strong>.wav</strong>, <strong>.flac</strong>, or <strong>.ogg</strong> clip to analyze.
+          </div>
+          <input type="file" id="audioFile" accept=".wav,.flac,.ogg,audio/*" />
+        </div>
+        <button class="btn" id="uploadBtn" onclick="predictUpload()">Analyze Speech Clip</button>
+        <audio id="audioPlayer" controls style="display:none;"></audio>
+      </div>
+
+      <div class="card">
+        <h2>2. Or Run a Blind Test (Unseen CREMA-D Clips)</h2>
+        <p class="card-sub">Labels are hidden until after inference so you can verify blind AI predictions against ground truth.</p>
+        <div class="sample-list">
+          {% for s in samples %}
+          <button class="sample-btn" id="btn_{{ s.id }}" onclick="predictSample('{{ s.id }}')">
+            <div class="sample-title">Unseen Clip #{{ loop.index }}</div>
+            <div class="sample-sub">{{ s.duration_s }}s · Click to predict blind</div>
+            <span class="pill pill-muted">Held-Out Test Actor</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div id="statusBox" class="status"></div>
+
+    <div id="results">
+      <div class="verdict-box">
+        <span class="eyebrow eyebrow-neutral">AI Audio Prediction Summary (Raw Waveform Only)</span>
+        <div class="verdict-top">
+          <div class="verdict-title" id="verdictText"></div>
+          <span class="pill pill-high" id="latencyBadge"></span>
+        </div>
+        <div class="meta-strip" id="metaStrip"></div>
+      </div>
+
+      <div class="grid-results">
+        <div class="card">
+          <span class="eyebrow eyebrow-primary">AI Prediction · Primary Emotion</span>
+          <h2>Predicted Speaker Emotion</h2>
+          <p class="card-sub">Best single-label estimate of what the speaker is trying to express.</p>
+          <div class="head-top">
+            <span class="emo-big" id="hardTop" style="color:var(--primary);"></span>
+            <span class="conf-big" id="hardConf"></span>
+          </div>
+          <div id="hardBars"></div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow eyebrow-accent">AI Prediction · Perception Reality Check</span>
+          <h2>Predicted Listener Perception</h2>
+          <p class="card-sub">Forecast of how a blind panel of voice-only listeners would split their votes.</p>
+          <div class="head-top">
+            <span class="emo-big" id="voiceTop" style="color:var(--accent);"></span>
+            <span class="conf-big" id="voiceConf"></span>
+          </div>
+          <div id="voiceBars"></div>
+        </div>
+      </div>
+
+      <div class="gt-box" id="gtBox" style="display:none;">
+        <h3>Ground Truth Revealed (Held-Out Test Actor Verification)</h3>
+        <div id="gtSummary"></div>
+        <div class="gt-votes" id="gtVotes"></div>
+      </div>
+    </div>
+
+    <footer>
+      CMP020L016 Deep Learning Milestone 3 · Model F3 (12-layer fine-tuned wav2vec 2.0 + 13-layer learned softmax pooling) · 100% Offline CPU Deployment
+    </footer>
+  </div>
+
+  <script>
+    const EMO_ORDER = ["anger", "disgust", "fear", "happy", "neutral", "sad"];
+
+    function setStatus(msg, kind) {
+      const box = document.getElementById("statusBox");
+      box.className = "status " + kind;
+      box.textContent = msg;
+    }
+
+    function clearStatus() {
+      const box = document.getElementById("statusBox");
+      box.className = "status";
+      box.textContent = "";
+    }
+
+    function renderBars(containerId, probs, fillClass) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = EMO_ORDER.map(e => {
+        const val = probs[e] ?? 0;
+        return `
+          <div class="bar-row">
+            <span class="bar-label">${e}</span>
+            <div class="bar-track"><div class="bar-fill ${fillClass}" style="width:${Math.min(100, val)}%"></div></div>
+            <span class="bar-val">${val.toFixed(1)}%</span>
+          </div>`;
+      }).join("");
+    }
+
+    function renderResult(data) {
+      clearStatus();
+      document.getElementById("results").style.display = "block";
+      document.getElementById("verdictText").textContent = data.travel_analysis.verdict;
+
+      const badge = document.getElementById("latencyBadge");
+      const lvl = data.travel_analysis.level || "high";
+      badge.className = "pill pill-" + lvl;
+      badge.textContent = `${data.inference_ms} ms · ${data.runtime_mode}`;
+
+      const a = data.audio;
+      document.getElementById("metaStrip").innerHTML = `
+        <span><strong>Input:</strong> ${data.source.title}</span>
+        <span><strong>Audio:</strong> ${a.duration_s}s (${a.original_sr} Hz${a.resampled ? " → 16 kHz" : ""})</span>
+        <span><strong>Predicted Listener Agreement with Primary Emotion:</strong> ${data.travel_analysis.intended_share_in_listener_votes}%</span>
+      `;
+
+      document.getElementById("hardTop").textContent = data.intended.top_emotion;
+      document.getElementById("hardConf").textContent = `${data.intended.confidence}% model confidence`;
+      renderBars("hardBars", data.intended.probs, "fill-hard");
+
+      document.getElementById("voiceTop").textContent = data.voice_listeners.top_emotion;
+      document.getElementById("voiceConf").textContent = `${data.voice_listeners.confidence}% predicted top vote`;
+      renderBars("voiceBars", data.voice_listeners.probs, "fill-voice");
+
+      const gtBox = document.getElementById("gtBox");
+      if (data.ground_truth) {
+        const gt = data.ground_truth;
+        const hitHard = data.intended.top_emotion === gt.intended_emotion ? "Matched" : "Missed";
+        const hitVoice = data.voice_listeners.top_emotion === gt.listener_top ? "Matched" : "Missed";
+        gtBox.style.display = "block";
+        document.getElementById("gtSummary").innerHTML =
+          `<strong>Clip:</strong> <code>${data.source.filename}</code> (Unseen Actor #${gt.actor_id}) · ` +
+          `<strong>Actual Actor Script:</strong> ${gt.intended_emotion.toUpperCase()} (${hitHard}) · ` +
+          `<strong>Real Human Panel (${gt.voice_n_votes} voice-only raters):</strong> Top vote ${gt.listener_top.toUpperCase()} (${hitVoice})`;
+        document.getElementById("gtVotes").innerHTML = EMO_ORDER.map(e => {
+          const pct = ((gt.listener_votes[e] ?? 0) * 100).toFixed(1);
+          return `<span class="gt-chip"><strong>${e}:</strong> ${pct}%</span>`;
+        }).join("");
+      } else {
+        gtBox.style.display = "none";
+      }
+    }
+
+    async function predictSample(sampleId) {
+      document.querySelectorAll(".sample-btn").forEach(b => b.classList.remove("active"));
+      const activeBtn = document.getElementById("btn_" + sampleId);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      setStatus("Running offline CPU inference on blind unseen test clip...", "info");
+      try {
+        const resp = await fetch(`/api/predict-sample/${sampleId}`, { method: "POST" });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || "Prediction failed");
+        const player = document.getElementById("audioPlayer");
+        player.src = data.source.audio_url;
+        player.style.display = "block";
+        renderResult(data);
+      } catch (err) {
+        setStatus("Error: " + err.message, "error");
+      }
+    }
+
+    async function predictUpload() {
+      const input = document.getElementById("audioFile");
+      if (!input.files || !input.files.length) {
+        setStatus("Please choose a .wav, .flac, or .ogg audio file first.", "error");
+        return;
+      }
+      const file = input.files[0];
+      const player = document.getElementById("audioPlayer");
+      player.src = URL.createObjectURL(file);
+      player.style.display = "block";
+
+      const btn = document.getElementById("uploadBtn");
+      btn.disabled = true;
+      setStatus("Running offline CPU inference on uploaded audio...", "info");
+
+      const formData = new FormData();
+      formData.append("file", file);
+      try {
+        const resp = await fetch("/api/predict", { method: "POST", body: formData });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || "Prediction failed");
+        document.querySelectorAll(".sample-btn").forEach(b => b.classList.remove("active"));
+        renderResult(data);
+      } catch (err) {
+        setStatus("Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

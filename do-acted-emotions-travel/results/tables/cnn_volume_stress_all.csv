@@ -1,0 +1,16 @@
+model,volume change (dB),avg recall (%),clips called anger (%)
+B2a original CNN,-12,22.4,1.0
+B2a original CNN,-6,40.6,6.4
+B2a original CNN,0,58.4,17.1
+B2a original CNN,6,37.4,25.6
+B2a original CNN,12,29.6,29.1
+B2b random volume in training,-12,57.1,16.0
+B2b random volume in training,-6,58.0,16.5
+B2b random volume in training,0,58.5,16.1
+B2b random volume in training,6,58.8,15.9
+B2b random volume in training,12,58.1,18.1
+B2c per-clip level removed,-12,60.2,16.8
+B2c per-clip level removed,-6,60.2,16.8
+B2c per-clip level removed,0,60.2,16.8
+B2c per-clip level removed,6,60.2,16.8
+B2c per-clip level removed,12,60.2,16.8

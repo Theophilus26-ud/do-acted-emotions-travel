@@ -1,0 +1,9 @@
+file,emotion,true_listener_top,pred_voice_top,pred_hard,voice_tvd
+1032_TSI_FEA_XX.wav,fear,disgust,neutral,fear,0.7750063
+1046_TIE_DIS_XX.wav,disgust,anger,neutral,happy,0.76168936
+1052_ITH_DIS_XX.wav,disgust,fear,neutral,neutral,0.75616634
+1046_IEO_HAP_HI.wav,happy,happy,fear,fear,0.71879655
+1032_IEO_ANG_LO.wav,anger,neutral,disgust,disgust,0.6952044
+1035_TSI_ANG_XX.wav,anger,fear,anger,anger,0.6928328
+1079_ITH_HAP_XX.wav,happy,happy,anger,anger,0.6773455
+1079_IWW_HAP_XX.wav,happy,happy,disgust,anger,0.66960305

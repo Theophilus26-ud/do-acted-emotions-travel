@@ -1,0 +1,92 @@
+actor,Age,Sex,Race,Ethnicity,split
+1001,51,Male,Caucasian,Not Hispanic,train
+1002,21,Female,Caucasian,Not Hispanic,train
+1003,21,Female,Caucasian,Not Hispanic,train
+1004,42,Female,Caucasian,Not Hispanic,validation
+1005,29,Male,African American,Not Hispanic,test
+1006,58,Female,Caucasian,Not Hispanic,train
+1007,38,Female,African American,Not Hispanic,train
+1008,46,Female,Caucasian,Not Hispanic,train
+1009,24,Female,Caucasian,Not Hispanic,train
+1010,27,Female,Caucasian,Not Hispanic,validation
+1011,32,Male,Caucasian,Not Hispanic,train
+1012,23,Female,Caucasian,Not Hispanic,train
+1013,22,Female,Caucasian,Hispanic,train
+1014,24,Male,Caucasian,Not Hispanic,validation
+1015,32,Male,African American,Not Hispanic,train
+1016,61,Male,Caucasian,Not Hispanic,train
+1017,42,Male,Caucasian,Not Hispanic,test
+1018,25,Female,Caucasian,Hispanic,test
+1019,29,Male,Asian,Not Hispanic,validation
+1020,61,Female,Caucasian,Not Hispanic,train
+1021,30,Female,Caucasian,Not Hispanic,train
+1022,22,Male,Caucasian,Not Hispanic,test
+1023,22,Male,Caucasian,Not Hispanic,train
+1024,59,Female,Caucasian,Not Hispanic,train
+1025,48,Female,Caucasian,Not Hispanic,test
+1026,33,Male,Caucasian,Not Hispanic,train
+1027,44,Male,Caucasian,Not Hispanic,train
+1028,57,Female,Caucasian,Not Hispanic,train
+1029,33,Female,African American,Not Hispanic,train
+1030,42,Female,African American,Not Hispanic,train
+1031,31,Male,Caucasian,Hispanic,train
+1032,30,Male,African American,Not Hispanic,test
+1033,31,Male,Caucasian,Not Hispanic,train
+1034,74,Male,Caucasian,Not Hispanic,train
+1035,48,Male,Caucasian,Not Hispanic,test
+1036,49,Male,African American,Not Hispanic,train
+1037,45,Female,Caucasian,Not Hispanic,test
+1038,21,Male,African American,Not Hispanic,train
+1039,51,Male,African American,Not Hispanic,test
+1040,42,Male,Caucasian,Not Hispanic,train
+1041,42,Male,Caucasian,Not Hispanic,train
+1042,37,Male,African American,Not Hispanic,train
+1043,25,Female,Caucasian,Hispanic,train
+1044,40,Male,Caucasian,Not Hispanic,train
+1045,22,Male,Asian,Not Hispanic,validation
+1046,22,Female,Caucasian,Hispanic,test
+1047,22,Female,Unknown,Hispanic,validation
+1048,38,Male,Caucasian,Hispanic,validation
+1049,25,Female,Caucasian,Hispanic,validation
+1050,62,Male,African American,Not Hispanic,train
+1051,56,Male,Caucasian,Not Hispanic,validation
+1052,33,Female,Caucasian,Not Hispanic,test
+1053,35,Female,Caucasian,Not Hispanic,train
+1054,36,Female,Caucasian,Not Hispanic,train
+1055,57,Female,Caucasian,Not Hispanic,train
+1056,52,Female,African American,Not Hispanic,train
+1057,25,Male,Caucasian,Not Hispanic,train
+1058,36,Female,Caucasian,Not Hispanic,validation
+1059,21,Male,African American,Not Hispanic,train
+1060,28,Female,African American,Not Hispanic,train
+1061,51,Female,African American,Not Hispanic,train
+1062,56,Male,Caucasian,Not Hispanic,train
+1063,33,Female,African American,Not Hispanic,train
+1064,53,Male,Caucasian,Not Hispanic,train
+1065,38,Male,Caucasian,Not Hispanic,train
+1066,25,Male,Caucasian,Not Hispanic,train
+1067,66,Male,Caucasian,Not Hispanic,validation
+1068,34,Male,Caucasian,Not Hispanic,train
+1069,27,Male,Caucasian,Not Hispanic,train
+1070,25,Male,African American,Not Hispanic,train
+1071,41,Male,Caucasian,Not Hispanic,train
+1072,33,Female,Asian,Not Hispanic,train
+1073,24,Female,African American,Hispanic,validation
+1074,31,Female,African American,Not Hispanic,train
+1075,40,Female,Caucasian,Not Hispanic,test
+1076,25,Female,Caucasian,Not Hispanic,train
+1077,20,Male,Caucasian,Not Hispanic,train
+1078,21,Female,Caucasian,Not Hispanic,train
+1079,21,Female,Caucasian,Hispanic,test
+1080,21,Male,African American,Not Hispanic,train
+1081,30,Male,Asian,Not Hispanic,train
+1082,20,Female,Caucasian,Not Hispanic,train
+1083,45,Male,African American,Not Hispanic,train
+1084,46,Female,Caucasian,Not Hispanic,train
+1085,34,Male,Asian,Not Hispanic,train
+1086,33,Male,Caucasian,Not Hispanic,train
+1087,62,Male,Caucasian,Not Hispanic,test
+1088,23,Male,African American,Not Hispanic,train
+1089,24,Female,Caucasian,Not Hispanic,train
+1090,50,Male,Asian,Not Hispanic,validation
+1091,29,Female,Asian,Not Hispanic,train

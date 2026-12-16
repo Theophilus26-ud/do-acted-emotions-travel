@@ -1,0 +1,3 @@
+model,avg_recall,macro_f1,accuracy
+"E1 frozen wav2vec, last layer, linear head",0.6251311907166478,0.622435722722159,0.6235849056603774
+"E2 frozen wav2vec, learned mix of all layers, linear head",0.727675795560308,0.7239103897950151,0.7242138364779874
