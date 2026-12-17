@@ -73,7 +73,7 @@ cd do-acted-emotions-travel/app
 
 ### 2. Download the Exported PyTorch Model Weights (`f3_weights_fp16.pt`, 188.8 MB)
 Because the exported PyTorch `state_dict` weights file (`f3_weights_fp16.pt`, equivalent to `.pth`) exceeds GitHub's 100 MB file limit, it is hosted externally on Google Drive:
-- **Download link:** [PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE]
+- **Download link:** https://drive.google.com/file/d/1OK8-Sy9xqlcaPuQR8KSzE8IU1h1n8MNK/view?usp=sharing
 - Save the downloaded file directly inside `app/artifacts/` (do not rename it):
   ```text
   app/artifacts/f3_weights_fp16.pt
